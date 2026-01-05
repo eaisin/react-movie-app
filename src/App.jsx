@@ -3,17 +3,18 @@ import Spinner from "./components/Spinner";
 import MovieCard from "./components/MovieCard";
 import { useDebounce } from "react-use";
 import React, { useState, useEffect } from "react";
+import axios from "axios";
 
 const API_BASE_URL = "https://api.themoviedb.org/3";
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
 
-const API_OPTIONS = {
-  method: "GET",
+const apiClient = axios.create({
+  baseURL: API_BASE_URL,
   headers: {
     accept: "application/json",
     Authorization: `Bearer ${API_KEY}`,
   },
-};
+});
 
 const App = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -31,25 +32,25 @@ const App = () => {
     [searchTerm]
   );
 
+  console.log("Current API Key:", API_KEY);
+
   // fetch movies from the API
   const fetchMovies = async (query = "") => {
     setIsLoading(true);
     setErrorMessage("");
 
     try {
-      const endpoint = query
-        ? `${API_BASE_URL}/search/movie?query=${encodeURIComponent(query)}`
-        : `${API_BASE_URL}/discover/movie?sort_by=popularity.desc`;
+      const endpoint = query ? "/search/movie" : "/discover/movie";
 
-      const response = await fetch(endpoint, API_OPTIONS);
-
-      // if function for
-      if (!response.ok) {
-        throw new Error("Failed to fetch movies");
-      }
+      const response = await apiClient.get(endpoint, {
+        params: {
+          query: query || undefined,
+          sort_by: query ? undefined : "popularity.desc",
+        },
+      });
 
       // const data and set the data array
-      const data = await response.json();
+      const data = response.data;
 
       console.log(data);
       setMovieList(data.results);
