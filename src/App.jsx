@@ -73,28 +73,31 @@ const App = () => {
     fetchMovies(debouncedSearchTerm);
   }, [debouncedSearchTerm]);
   return (
-    <main>
-      <div className="pattern" />
+    <main className="relative min-h-screen bg-[#f5f5f7]">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 z-0 bg-hero-pattern bg-cover bg-center" />
 
-      <div className="wrapper">
-        <header>
-          <h1>
-            Find <span className="text-gradient">Moives</span> with your Heart
+      {/* Main Wrapper */}
+      <div className="relative z-10 mx-auto flex max-w-7xl flex-col px-5 py-12 xs:p-10">
+        <header className="mt-5 sm:mt-10">
+          <h1 className="mx-auto max-w-4xl text-center text-5xl font-bold leading-tight tracking-[-1%] text-black sm:text-[64px] sm:leading-[76px]">
+            Find <span className="text-gradient">Movies</span> with your Heart
           </h1>
 
           <Search searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
-          {/* <h1 className="text-white text-3xl">{searchTerm}</h1> */}
         </header>
 
-        <section className="all-movies">
-          <h2 className="pt-8">All Movies</h2>
+        <section className="space-y-9">
+          <h2 className="pt-8 text-2xl font-bold text-black sm:text-3xl">
+            All Movies
+          </h2>
 
           {isLoading ? (
             <Spinner />
           ) : errorMessage ? (
             <p className="text-red-500">{errorMessage}</p>
           ) : (
-            <ul>
+            <ul className="grid grid-cols-1 gap-5 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
               {movieList.map((movie) => (
                 <MovieCard key={movie.id} movie={movie} />
               ))}
