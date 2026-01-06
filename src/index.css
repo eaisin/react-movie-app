@@ -1,31 +1,39 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
-
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #f5f5f7;
+  --color-primary: #0f0f10;
   --font-dm-sans: DM Sans, sans-serif;
   --breakpoint-xs: 480px;
-  --background-image-hero-pattern: url("/hero-bg.png");
 }
 
 body {
   font-family: var(--font-dm-sans);
   background: var(--color-primary);
-  color: #000;
+  color: white;
   -webkit-font-smoothing: antialiased;
 }
 
-@utility text-gradient {
-  @apply bg-linear-to-r from-[#6e6e73] to-[#1d1d1f] bg-clip-text text-transparent;
+/* --- Utilities --- */
+
+@utility animate-blob {
+  animation: blob 10s infinite;
 }
 
-@utility fancy-text {
-  -webkit-text-stroke: 5px rgba(0, 0, 0, 0.05);
-  font-family: "Bebas Neue", sans-serif;
-  color: #f5f5f7;
-  font-size: 190px;
+/* Custom Animation Delays */
+@utility animation-delay-2000 {
+  animation-delay: 2s;
+}
+@utility animation-delay-4000 {
+  animation-delay: 4s;
+}
+@utility animation-delay-5000 {
+  animation-delay: 5s;
+}
+
+@utility text-gradient {
+  @apply bg-linear-to-r from-[#d2a8ff] to-[#a371f7] bg-clip-text text-transparent;
 }
 
 @utility hide-scrollbar {
@@ -33,5 +41,21 @@ body {
   scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* --- Keyframes --- */
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
   }
 }

@@ -4,41 +4,50 @@ const MovieCard = ({
   movie: { title, poster_path, vote_average, release_date, original_language },
 }) => {
   return (
-    <div className="bg-white/20 backdrop-blur-3xl border border-white/30 rounded-2xl p-6 shadow-lg shadow-gray-400/20 transition-transform duration-300 hover:scale-[1.02] cursor-pointer">
-      <img
-        className="w-full h-auto rounded-lg object-cover"
-        src={
-          poster_path
-            ? `https://image.tmdb.org/t/p/w500/${poster_path}`
-            : "/no-movie.png"
-        }
-        alt={title}
-      />
+    <div
+      className="relative flex flex-col overflow-hidden cursor-pointer 
+      rounded-[1.5em] 
+      bg-gradient-to-br from-white/20 to-white/5 
+      backdrop-blur-[6px] 
+      border-1 border-[#ffffff32]"
+    >
+      <div className="relative aspect-[2/3] w-full p-2 pb-0">
+        <div className="h-full w-full overflow-hidden rounded-[1em]">
+          <img
+            className="h-full w-full object-cover"
+            src={
+              poster_path
+                ? `https://image.tmdb.org/t/p/w500/${poster_path}`
+                : "/no-movie.png"
+            }
+            alt={title}
+            loading="lazy"
+          />
+        </div>
+      </div>
 
-      <div className="mt-4">
-        <h3 className="text-black font-bold text-base line-clamp-1">{title}</h3>
+      <div className="flex flex-col justify-between flex-1 p-4 pt-3">
+        <h3 className="line-clamp-1 text-lg font-bold tracking-tight text-white drop-shadow-sm">
+          {title}
+        </h3>
 
-        <div className="mt-2 flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-sm font-medium">
+          <div className="flex items-center gap-1.5 rounded-full bg-black/20 px-2.5 py-1 text-white border border-white/10">
             <img
-              className="size-4 object-contain"
+              className="size-3.5 object-contain"
               src="star.svg"
               alt="star icon"
             />
-            <p className="font-bold text-base text-black">
+            <p className="text-white font-bold">
               {vote_average ? vote_average.toFixed(1) : "N/A"}
             </p>
           </div>
 
-          <span className="text-sm text-gray-600">•</span>
-          <p className="capitalize text-gray-700 font-medium text-base">
-            {original_language}
-          </p>
-
-          <span className="text-sm text-gray-600">•</span>
-          <p className="text-gray-700 font-medium text-base">
-            {release_date ? release_date.split("-")[0] : "N/A"}
-          </p>
+          <div className="flex items-center gap-2 text-gray-200">
+            <p className="capitalize">{original_language}</p>
+            <span className="text-gray-400">•</span>
+            <p>{release_date ? release_date.split("-")[0] : "N/A"}</p>
+          </div>
         </div>
       </div>
     </div>
