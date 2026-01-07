@@ -7,11 +7,11 @@ const MovieCard = ({
     <div
       className="relative flex flex-col overflow-hidden cursor-pointer 
       rounded-[1.5em] 
-      bg-gradient-to-br from-white/20 to-white/5 
+      bg-linear-to-br from-white/20 to-white/5 
       backdrop-blur-[6px] 
-      border-1 border-[#ffffff32]"
+      border border-[#ffffff32]"
     >
-      <div className="relative aspect-[2/3] w-full p-2 pb-0">
+      <div className="relative aspect-2/3 w-full p-2 pb-0">
         <div className="h-full w-full overflow-hidden rounded-[1em]">
           <img
             className="h-full w-full object-cover"
@@ -32,7 +32,7 @@ const MovieCard = ({
         </h3>
 
         <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-sm font-medium">
-          <div className="flex items-center gap-1.5 rounded-full bg-black/20 px-2.5 py-1 text-white border border-white/10">
+          <div className="flex items-center gap-2 rounded-full bg-black/20 px-2.5 py-1 text-white border border-white/10">
             <img
               className="size-3.5 object-contain"
               src="star.svg"
@@ -43,9 +43,7 @@ const MovieCard = ({
             </p>
           </div>
 
-          <div className="flex items-center gap-2 text-gray-200">
-            <p className="capitalize">{original_language}</p>
-            <span className="text-gray-400">•</span>
+          <div className="flex items-center gap-2 rounded-full bg-black/20 px-2.5 py-1 text-white border border-white/10">
             <p>{release_date ? release_date.split("-")[0] : "N/A"}</p>
           </div>
         </div>

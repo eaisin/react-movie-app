@@ -1,20 +1,12 @@
 import React from "react";
+import { Search as SearchIcon } from "lucide-react";
 
 const Search = ({ searchTerm, setSearchTerm }) => {
   return (
     <div className="fixed top-6 left-1/2 z-50 w-full max-w-3xl -translate-x-1/2 px-4 mt-7">
-      <div
-        className="relative flex items-center w-full px-4 py-3 
-        rounded-full
-        bg-gradient-to-br from-white/20 to-white/5 
-        backdrop-blur-[6px] 
-        border-1 border-[#ffffff26]"
-      >
-        <img
-          src="search.svg"
-          alt="search"
-          className="absolute left-4 h-5 w-5 opacity-80 brightness-0 invert"
-        />
+      <div className="relative flex items-center w-full px-4 py-3 rounded-full liquid-glass-search">
+        {/* Lucide Icon */}
+        <SearchIcon className="absolute left-4 h-5 w-5 text-white/80" />
 
         <input
           type="text"
